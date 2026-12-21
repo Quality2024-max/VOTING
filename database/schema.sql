@@ -1,3 +1,16 @@
+-- =====================================================================
+--  Online Voting System — COMPLETE database setup (Aiven / MySQL)
+--  Ek hi baar poori file ek saath chalao (Workbench: Execute All / Ctrl+Shift+Enter)
+--  Isme: 1) database select  2) saari tables (BLO + voter photo ke saath)  3) Super Admin
+-- =====================================================================
+
+-- >>> Apne Aiven database ka naam yahan likho (Aiven me aksar defaultdb hota hai) <<<
+CREATE DATABASE IF NOT EXISTS online_voting
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE online_voting;
+
 CREATE TABLE IF NOT EXISTS admins (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -102,3 +115,18 @@ CREATE TABLE IF NOT EXISTS ballots (
   CONSTRAINT fk_b_election FOREIGN KEY (election_id) REFERENCES elections(id) ON DELETE CASCADE,
   CONSTRAINT fk_b_candidate FOREIGN KEY (candidate_id) REFERENCES candidates(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- =====================================================================
+--  Super Admin  (login: admin@example.com  /  password: Admin@12345)
+--  Login ke baad password badal lena
+-- =====================================================================
+INSERT IGNORE INTO admins (name, email, password_hash)
+VALUES (
+  'Super Admin',
+  'admin@example.com',
+  '$2a$12$X76Vx6g/TdPsmXJtDmqA4OkIDPv4XqpHNk6VNiW2sPv/UUviF4.pi'
+);
+
+-- Check: ye chalao, 9 tables dikhni chahiye aur admin ki 1 row
+SHOW TABLES;
+SELECT id, name, email FROM admins;
