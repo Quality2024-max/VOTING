@@ -1,0 +1,19 @@
+<%- include('../partials/admin-top', { title: 'Elections', active: 'elections' }) %>
+<div class="page-head"><div class="text-muted">Schedule elections, then add candidates and members.</div>
+  <a class="btn btn-primary" href="<%= base %>/elections/new"><i class="bi bi-calendar-plus me-2"></i>Schedule election</a></div>
+<div class="card-soft p-0"><div class="table-responsive">
+  <table class="table table-modern">
+    <thead><tr><th>Election</th><th>Start</th><th>End</th><th>Status</th><th>Candidates</th><th>Members</th><th>Votes</th><th></th></tr></thead>
+    <tbody>
+    <% if (!items.length) { %><tr><td colspan="8" class="text-center text-muted py-5">No elections scheduled yet.</td></tr><% } %>
+    <% items.forEach(function (e) { %>
+      <tr><td><b><%= e.title %></b> <% if (e.results_published) { %><span class="chip chip-info ms-1">Result declared</span><% } %></td>
+        <td class="small"><%= fmt(e.start_time) %></td><td class="small"><%= fmt(e.end_time) %></td>
+        <td><span class="chip chip-<%= e.status %>"><%= e.status.toUpperCase() %></span></td>
+        <td><%= e.candidates %></td><td><%= e.voters %></td><td><%= e.votes %></td>
+        <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="<%= base %>/elections/<%= e.id %>">Manage</a>
+          <a class="btn btn-sm btn-outline-secondary" href="<%= base %>/elections/<%= e.id %>/results">Results</a></td></tr>
+    <% }) %>
+    </tbody>
+  </table></div></div>
+<%- include('../partials/admin-bottom') %>

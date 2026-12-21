@@ -1,0 +1,5 @@
+<%- include('../partials/voter-top', { title: 'Result', active: 'dashboard' }) %>
+<div class="mb-3"><a href="<%= base %>/dashboard" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back</a>
+  <h3 class="mt-2"><%= e.title %> <span class="chip chip-info align-middle">Result declared</span></h3></div>
+<%- include('../partials/results-view', { final: true }) %>
+<%- include('../partials/voter-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js', 'results.js'] }) %>

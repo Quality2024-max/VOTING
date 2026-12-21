@@ -1,0 +1,49 @@
+<%- include('../partials/admin-top', { title: 'Add Voter', active: 'voters' }) %>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-person-plus"></i> Voter details</h5>
+      <div id="formMsg" class="alert d-none"></div>
+      <form id="voterForm" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control" name="name" required></div>
+          <div class="col-md-6"><label class="form-label">Mobile number *</label><input class="form-control" name="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit number" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" name="email"></div>
+          <div class="col-md-6"><label class="form-label">Date of birth</label><input type="date" class="form-control" name="dob"></div>
+          <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="2"></textarea></div>
+          <div class="col-12"><%- include('../partials/photo-field', { current: null }) %></div>
+        </div>
+        <hr class="my-4">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <button id="phoneBtn" class="btn btn-primary btn-lg" type="submit"><i class="bi bi-qr-code-scan me-2"></i>Save &amp; show QR for voter's phone</button>
+          <button id="saveBtn" class="btn btn-outline-primary btn-lg" type="submit"><i class="bi bi-fingerprint me-2"></i>Save &amp; register on this device</button>
+        </div>
+        <div class="text-muted small mt-2"><b>QR (recommended):</b> the voter scans it with their own phone and touches its fingerprint sensor — works on any laptop, no Bluetooth needed. <b>This device:</b> use only if this computer/phone has Windows Hello / a fingerprint sensor.</div>
+        <%- include('../partials/qr-box') %>
+      </form>
+
+      <div id="doneBox" class="d-none text-center py-4">
+        <div class="success-ring"><i class="bi bi-check-lg"></i></div>
+        <h4>Voter registered</h4>
+        <p class="text-muted">Fingerprint saved. Share this Voter ID with the voter:</p>
+        <div class="code-box mb-4" id="codeText">—</div>
+        <div class="d-flex gap-2 justify-content-center">
+          <a id="viewLink" class="btn btn-outline-primary" href="#">View voter</a>
+          <a class="btn btn-primary" href="<%= base %>/voters/new">Add another</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-info-circle"></i> How it works</h5>
+      <ol class="ps-3 mb-0 text-muted">
+        <li class="mb-2">Fill the voter's details.</li>
+        <li class="mb-2">Tap <b>Save &amp; show QR</b>.</li>
+        <li class="mb-2">The voter scans the QR with their phone and touches its fingerprint sensor.</li>
+        <li>A unique <b>Voter ID</b> is generated. The voter uses it with the fingerprint to log in and vote.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<%- include('../partials/admin-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'voter-photo.js', 'admin-enroll.js'] }) %>

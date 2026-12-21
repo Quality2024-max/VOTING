@@ -1,0 +1,32 @@
+<%- include('../partials/admin-top', { title: 'Voters', active: 'voters' }) %>
+<div class="page-head">
+  <form class="d-flex gap-2" method="get" action="<%= base %>/voters">
+    <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input class="form-control" name="q" value="<%= q %>" placeholder="Search name, mobile or Voter ID"></div>
+    <button class="btn btn-outline-primary">Search</button>
+  </form>
+  <a class="btn btn-primary" href="<%= base %>/voters/new"><i class="bi bi-person-plus me-2"></i>Add voter</a>
+</div>
+<div class="card-soft p-0">
+  <div class="table-responsive">
+    <table class="table table-modern">
+      <thead><tr><th>Voter</th><th>Voter ID</th><th>Mobile</th><th>Fingerprint</th><th>Status</th><th>Added by</th><th>Registered</th><th></th></tr></thead>
+      <tbody>
+      <% if (!voters.length) { %><tr><td colspan="8" class="text-center text-muted py-5">No voters found.</td></tr><% } %>
+      <% voters.forEach(function (v) { %>
+        <tr>
+          <td><div class="d-flex align-items-center gap-2"><%- include('../partials/voter-avatar', { v: v, size: 38 }) %><b><%= v.name %></b></div></td>
+          <td><code><%= v.voter_code %></code></td>
+          <td><%= v.mobile %></td>
+          <td><% if (v.devices) { %><span class="chip chip-info"><i class="bi bi-fingerprint"></i> <%= v.devices %> device<%= v.devices > 1 ? 's' : '' %></span><% } else { %><span class="text-muted small">Not registered</span><% } %></td>
+          <td><span class="chip chip-<%= v.status %>"><%= v.status.toUpperCase() %></span></td>
+          <td class="small"><%= v.blo_name ? v.blo_name : 'Admin' %><% if (v.blo_code) { %><br><code class="text-muted"><%= v.blo_code %></code><% } %></td>
+          <td class="small text-muted"><%= fmt(v.created_at) %></td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="<%= base %>/voters/<%= v.id %>">View</a></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/admin-bottom', { scripts: [] }) %>

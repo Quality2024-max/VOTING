@@ -1,0 +1,18 @@
+<%- include('../partials/admin-top', { title: e ? 'Edit Election' : 'Schedule Election', active: 'elections' }) %>
+<div class="row"><div class="col-lg-8">
+  <div class="card-soft">
+    <form method="post" action="<%= base %>/elections<%= e ? '/' + e.id : '' %>">
+      <div class="mb-3"><label class="form-label">Election title *</label>
+        <input class="form-control" name="title" value="<%= e ? e.title : '' %>" placeholder="e.g. Student Council Election 2026" required></div>
+      <div class="mb-3"><label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="3"><%= e ? e.description : '' %></textarea></div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6"><label class="form-label">Voting starts *</label><input type="datetime-local" class="form-control" name="start_time" value="<%= e ? fmtInput(e.start_time) : '' %>" required></div>
+        <div class="col-md-6"><label class="form-label">Voting ends *</label><input type="datetime-local" class="form-control" name="end_time" value="<%= e ? fmtInput(e.end_time) : '' %>" required></div>
+      </div>
+      <button class="btn btn-primary"><%= e ? 'Save changes' : 'Schedule election' %></button>
+      <a class="btn btn-light" href="<%= base %>/elections">Cancel</a>
+    </form>
+  </div>
+</div></div>
+<%- include('../partials/admin-bottom') %>

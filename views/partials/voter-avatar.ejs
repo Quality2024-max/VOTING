@@ -1,0 +1,2 @@
+<% const px = locals.size || 38; %>
+<% if (v.photo) { %><img class="voter-photo" style="width:<%= px %>px;height:<%= px %>px" src="<%= base %>/voters/<%= v.id %>/photo?v=<%= v.photo %>" alt="<%= v.name %>"><% } else { %><span class="avatar" style="width:<%= px %>px;height:<%= px %>px;font-size:<%= Math.round(px * 0.42) %>px"><%= v.name.charAt(0).toUpperCase() %></span><% } %>

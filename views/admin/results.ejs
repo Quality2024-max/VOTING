@@ -1,0 +1,22 @@
+<%- include('../partials/admin-top', { title: 'Counting & Results', active: 'elections' }) %>
+<div class="page-head">
+  <div>
+    <h4 class="mb-1"><%= e.title %></h4>
+    <span class="chip chip-<%= status %>"><%= status.toUpperCase() %></span>
+    <% if (status !== 'ended') { %><span class="chip chip-pending ms-1">Provisional count</span><% } %>
+    <% if (e.results_published) { %><span class="chip chip-info ms-1">Result declared</span><% } %>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="<%= base %>/elections/<%= e.id %>">Back to election</a>
+    <a class="btn btn-outline-primary" href="<%= base %>/elections/<%= e.id %>/results"><i class="bi bi-arrow-clockwise"></i> Refresh</a>
+    <% if (status === 'ended') { %>
+      <form method="post" action="<%= base %>/elections/<%= e.id %>/publish" data-confirm="<%= e.results_published ? 'Hide result from voters?' : 'Declare result? Voters will be able to see it.' %>">
+        <input type="hidden" name="publish" value="<%= e.results_published ? '0' : '1' %>">
+        <button class="btn <%= e.results_published ? 'btn-outline-warning' : 'btn-success' %>">
+          <i class="bi bi-megaphone me-1"></i><%= e.results_published ? 'Hide result' : 'Declare result' %></button>
+      </form>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/results-view', { final: status === 'ended' }) %>
+<%- include('../partials/admin-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js', 'results.js'] }) %>

@@ -1,0 +1,57 @@
+<%- include('../partials/admin-top', { title: 'Dashboard', active: 'dashboard' }) %>
+<div class="row g-3 mb-4">
+  <% [['i1','bi-people','Registered voters',stats.voters],['i2','bi-fingerprint','Active (fingerprint)',stats.activeVoters],['i3','bi-person-badge','Candidates',stats.candidates],['i4','bi-calendar2-event','Elections',stats.elections]].forEach(function (s) { %>
+    <div class="col-6 col-xl-3"><div class="card-soft stat"><div class="ico <%= s[0] %>"><i class="bi <%= s[1] %>"></i></div>
+      <div><div class="num"><%= s[3] %></div><div class="lbl"><%= s[2] %></div></div></div></div>
+  <% }) %>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card-soft h-100">
+      <h5 class="card-title"><i class="bi bi-broadcast"></i> Live elections</h5>
+      <% if (!live.length) { %><p class="text-muted mb-0">No election is running right now.</p><% } %>
+      <% live.forEach(function (e) { const pct = e.voters ? Math.round(e.votes * 100 / e.voters) : 0; %>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <a class="fw-bold text-decoration-none" href="<%= base %>/elections/<%= e.id %>/results"><%= e.title %></a>
+            <span class="chip chip-live">LIVE</span>
+          </div>
+          <div class="text-muted small mb-1"><%= e.votes %> of <%= e.voters %> voted · ends <%= fmt(e.end_time) %></div>
+          <div class="progress"><div class="progress-bar" style="width:<%= pct %>%"></div></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-soft h-100">
+      <h5 class="card-title"><i class="bi bi-lightning-charge"></i> Quick actions</h5>
+      <div class="d-grid gap-2">
+        <a class="btn btn-primary" href="<%= base %>/voters/new"><i class="bi bi-person-plus me-2"></i>Add voter + fingerprint</a>
+        <a class="btn btn-outline-primary" href="<%= base %>/elections/new"><i class="bi bi-calendar-plus me-2"></i>Schedule an election</a>
+        <a class="btn btn-outline-primary" href="<%= base %>/candidates/new"><i class="bi bi-person-badge me-2"></i>Add a candidate</a>
+        <a class="btn btn-outline-primary" href="<%= base %>/blos/new"><i class="bi bi-person-vcard me-2"></i>Create a BLO</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card-soft p-0">
+      <div class="p-3 pb-0"><h5 class="card-title"><i class="bi bi-clock-history"></i> Recent elections</h5></div>
+      <div class="table-responsive">
+        <table class="table table-modern">
+          <thead><tr><th>Election</th><th>Schedule</th><th>Status</th><th>Candidates</th><th>Turnout</th></tr></thead>
+          <tbody>
+          <% if (!recent.length) { %><tr><td colspan="5" class="text-center text-muted py-4">No elections yet.</td></tr><% } %>
+          <% recent.forEach(function (e) { %>
+            <tr><td><a class="fw-semibold text-decoration-none" href="<%= base %>/elections/<%= e.id %>"><%= e.title %></a></td>
+              <td class="small"><%= fmt(e.start_time) %> → <%= fmt(e.end_time) %></td>
+              <td><span class="chip chip-<%= e.status %>"><%= e.status.toUpperCase() %></span></td>
+              <td><%= e.candidates %></td><td><%= e.votes %> / <%= e.voters %></td></tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/admin-bottom') %>

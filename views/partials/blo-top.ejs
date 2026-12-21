@@ -1,0 +1,25 @@
+<%- include('head', { title: title }) %>
+<div class="admin-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="<%= base %>/">
+      <span class="brand-icon"><i class="bi bi-person-vcard"></i></span>
+      <span>SecureVote<small>BLO Portal</small></span>
+    </a>
+    <nav class="nav flex-column">
+      <% [['dashboard','bi-grid-1x2','Dashboard','/'],['voters','bi-people','My Voters','/voters'],['add','bi-person-plus','Add Voter','/voters/new'],['elections','bi-broadcast','Elections','/elections']].forEach(function (i) { %>
+        <a class="nav-link <%= active === i[0] ? 'active' : '' %>" href="<%= base %><%= i[3] %>"><i class="bi <%= i[1] %>"></i><%= i[2] %></a>
+      <% }) %>
+    </nav>
+    <div class="sidebar-foot"><i class="bi bi-person-vcard me-1"></i> <%= blo.blo_code %><%= blo.area ? ' · ' + blo.area : '' %></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="sidebarToggle" class="btn btn-light d-lg-none" type="button"><i class="bi bi-list fs-5"></i></button>
+      <h1 class="page-title"><%= title %></h1>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="user-chip d-none d-sm-flex"><i class="bi bi-person-circle fs-5"></i> <%= blo.name %></span>
+        <form method="post" action="<%= base %>/logout"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-right"></i> Logout</button></form>
+      </div>
+    </header>
+    <main class="content">
+      <%- include('flash') %>

@@ -1,0 +1,48 @@
+<%- include('../partials/voter-top', { title: 'My Elections', active: 'dashboard' }) %>
+<div class="v-hero">
+  <h2>Hello, <%= voter.name.split(' ')[0] %> 👋</h2>
+  <div class="opacity-75">Voter ID: <b><%= voter.voter_code %></b> · Your elections are listed below.</div>
+</div>
+
+<div class="section-title"><i class="bi bi-broadcast text-success"></i> Voting open now</div>
+<div class="row g-3">
+  <% if (!live.length) { %><div class="col-12"><div class="card-soft text-muted">No election is open for voting right now.</div></div><% } %>
+  <% live.forEach(function (e) { %>
+    <div class="col-md-6 col-xl-4"><div class="card-soft election-card">
+      <div class="d-flex justify-content-between"><span class="chip chip-live">LIVE</span><% if (e.voted) { %><span class="chip chip-info"><i class="bi bi-check2"></i> Voted</span><% } %></div>
+      <h5><%= e.title %></h5>
+      <div class="text-muted small"><i class="bi bi-clock me-1"></i>Closes <%= fmt(e.end_time) %></div>
+      <div class="mt-auto">
+        <% if (e.voted) { %><button class="btn btn-light w-100" disabled><i class="bi bi-check-circle me-1"></i>Your vote is recorded</button>
+        <% } else { %><a class="btn btn-primary w-100" href="<%= base %>/elections/<%= e.id %>/vote"><i class="bi bi-box-arrow-in-right me-1"></i>Vote now</a><% } %>
+      </div>
+    </div></div>
+  <% }) %>
+</div>
+
+<% if (upcoming.length) { %>
+<div class="section-title"><i class="bi bi-hourglass-split text-warning"></i> Upcoming</div>
+<div class="row g-3">
+  <% upcoming.forEach(function (e) { %>
+    <div class="col-md-6 col-xl-4"><div class="card-soft election-card"><span class="chip chip-upcoming align-self-start">UPCOMING</span>
+      <h5><%= e.title %></h5><div class="text-muted small"><i class="bi bi-calendar-event me-1"></i>Starts <%= fmt(e.start_time) %></div></div></div>
+  <% }) %>
+</div>
+<% } %>
+
+<% if (ended.length) { %>
+<div class="section-title"><i class="bi bi-flag text-secondary"></i> Completed</div>
+<div class="row g-3">
+  <% ended.forEach(function (e) { %>
+    <div class="col-md-6 col-xl-4"><div class="card-soft election-card">
+      <div class="d-flex justify-content-between"><span class="chip chip-ended">ENDED</span><% if (e.voted) { %><span class="chip chip-info"><i class="bi bi-check2"></i> You voted</span><% } %></div>
+      <h5><%= e.title %></h5><div class="text-muted small">Ended <%= fmt(e.end_time) %></div>
+      <div class="mt-auto">
+        <% if (e.results_published) { %><a class="btn btn-outline-primary w-100" href="<%= base %>/elections/<%= e.id %>/results"><i class="bi bi-trophy me-1"></i>View result</a>
+        <% } else { %><button class="btn btn-light w-100" disabled>Result awaited</button><% } %>
+      </div>
+    </div></div>
+  <% }) %>
+</div>
+<% } %>
+<%- include('../partials/voter-bottom') %>

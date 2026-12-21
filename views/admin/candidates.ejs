@@ -1,0 +1,23 @@
+<%- include('../partials/admin-top', { title: 'Candidates', active: 'candidates' }) %>
+<div class="page-head">
+  <form class="d-flex gap-2" method="get" action="<%= base %>/candidates">
+    <select class="form-select" name="election">
+      <option value="0">All elections</option>
+      <% elections.forEach(function (x) { %><option value="<%= x.id %>" <%= eid === x.id ? 'selected' : '' %>><%= x.title %></option><% }) %>
+    </select>
+    <button class="btn btn-outline-primary">Filter</button>
+  </form>
+  <a class="btn btn-primary" href="<%= base %>/candidates/new<%= eid ? '?election=' + eid : '' %>"><i class="bi bi-plus-lg me-1"></i>Add candidate</a>
+</div>
+<div class="row g-3">
+  <% if (!candidates.length) { %><div class="col-12"><div class="card-soft text-center text-muted py-5">No candidates found.</div></div><% } %>
+  <% candidates.forEach(function (c) { %>
+    <div class="col-md-6 col-xl-4"><div class="card-soft d-flex gap-3 align-items-center">
+      <% if (c.symbol) { %><img class="symbol" src="<%= base %>/uploads/symbols/<%= c.symbol %>" alt=""><% } else { %><span class="symbol symbol-ph"><i class="bi bi-image"></i></span><% } %>
+      <div class="flex-grow-1"><div class="fw-bold"><%= c.name %></div><div class="text-muted small"><%= c.party %></div>
+        <span class="chip chip-info mt-1"><%= c.election_title %></span></div>
+      <a class="btn btn-sm btn-outline-secondary" href="<%= base %>/candidates/<%= c.id %>/edit"><i class="bi bi-pencil"></i></a>
+    </div></div>
+  <% }) %>
+</div>
+<%- include('../partials/admin-bottom') %>

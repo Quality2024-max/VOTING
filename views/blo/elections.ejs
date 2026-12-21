@@ -1,0 +1,22 @@
+<%- include('../partials/blo-top', { title: 'Elections', active: 'elections' }) %>
+<div class="card-soft p-0">
+  <div class="table-responsive">
+    <table class="table table-modern">
+      <thead><tr><th>Election</th><th>Schedule</th><th>Status</th><th>Candidates</th><th>Turnout</th><th></th></tr></thead>
+      <tbody>
+      <% if (!items.length) { %><tr><td colspan="6" class="text-center text-muted py-5">No elections yet.</td></tr><% } %>
+      <% items.forEach(function (e) { const pct = e.voters ? Math.round(e.votes * 100 / e.voters) : 0; %>
+        <tr>
+          <td><a class="fw-semibold text-decoration-none" href="<%= base %>/elections/<%= e.id %>"><%= e.title %></a></td>
+          <td class="small"><%= fmt(e.start_time) %> → <%= fmt(e.end_time) %></td>
+          <td><span class="chip chip-<%= e.status %>"><%= e.status.toUpperCase() %></span></td>
+          <td><%= e.candidates %></td>
+          <td style="min-width:150px"><div class="small"><%= e.votes %> / <%= e.voters %> (<%= pct %>%)</div><div class="progress" style="height:6px"><div class="progress-bar" style="width:<%= pct %>%"></div></div></td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="<%= base %>/elections/<%= e.id %>">Open</a></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/blo-bottom') %>

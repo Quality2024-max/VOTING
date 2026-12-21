@@ -1,0 +1,46 @@
+<%- include('../partials/blo-top', { title: 'Voter Profile', active: 'voters' }) %>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-soft">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <%- include('../partials/voter-avatar', { v: v, size: 84 }) %>
+        <div><h4 class="mb-1"><%= v.name %></h4><span class="chip chip-<%= v.status %>"><%= v.status.toUpperCase() %></span></div>
+      </div>
+      <ul class="detail-list">
+        <li><span>Voter ID</span><b><code><%= v.voter_code %></code></b></li>
+        <li><span>Mobile</span><b><%= v.mobile %></b></li>
+        <li><span>Email</span><b><%= v.email || '—' %></b></li>
+        <li><span>Date of birth</span><b><%= v.dob || '—' %></b></li>
+        <li><span>Address</span><b><%= v.address || '—' %></b></li>
+        <li><span>Registered</span><b><%= fmt(v.created_at) %></b></li>
+      </ul>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-primary btn-sm" href="<%= base %>/voters/<%= v.id %>/edit"><i class="bi bi-pencil me-1"></i>Edit details</a>
+        <a class="btn btn-light btn-sm" href="<%= base %>/voters">Back to list</a>
+      </div>
+      <% if (v.status === 'blocked') { %><div class="alert alert-warning mt-3 mb-0 small">This voter is blocked by the administrator.</div><% } %>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card-soft">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="card-title mb-0"><i class="bi bi-fingerprint"></i> Registered fingerprints / devices</h5>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary btn-sm" data-phone-link="<%= v.id %>"><i class="bi bi-qr-code-scan me-1"></i>QR for voter's phone</button>
+          <button class="btn btn-outline-primary btn-sm" data-enroll="<%= v.id %>" title="Only if this device has a fingerprint sensor"><i class="bi bi-plus-lg me-1"></i>This device</button>
+        </div>
+      </div>
+      <%- include('../partials/qr-box') %>
+      <div id="enrollMsg" class="alert d-none"></div>
+      <% if (!creds.length) { %><p class="text-muted mb-0">No fingerprint registered yet. Use <b>QR for voter's phone</b> — the voter becomes active after this.</p><% } %>
+      <% creds.forEach(function (c) { %>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+          <span class="avatar"><i class="bi bi-phone"></i></span>
+          <div class="flex-grow-1"><b><%= c.label || 'Device' %></b>
+            <div class="text-muted small">Added <%= fmt(c.created_at) %> · Last used <%= c.last_used_at ? fmt(c.last_used_at) : 'never' %></div></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/blo-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'admin-enroll.js'] }) %>

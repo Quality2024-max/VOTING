@@ -1,0 +1,43 @@
+<%- include('../partials/blo-top', { title: 'Election', active: 'elections' }) %>
+<% const pct = eligible ? Math.round(votes * 100 / eligible) : 0; const myVoted = mine.filter(function (m) { return m.voted; }).length; %>
+<div class="card-soft mb-3">
+  <div class="d-flex align-items-center gap-2 mb-1"><h3 class="mb-0"><%= e.title %></h3><span class="chip chip-<%= status %>"><%= status.toUpperCase() %></span></div>
+  <p class="text-muted mb-1"><%= e.description || 'No description' %></p>
+  <div class="small mb-3"><i class="bi bi-clock me-1"></i><%= fmt(e.start_time) %> → <%= fmt(e.end_time) %></div>
+  <div class="d-flex justify-content-between small mb-1"><span><b><%= votes %></b> of <b><%= eligible %></b> voters have voted</span><b><%= pct %>%</b></div>
+  <div class="progress" style="height:10px"><div class="progress-bar" style="width:<%= pct %>%"></div></div>
+  <% if (status === 'live') { %><p class="text-muted small mt-2 mb-0"><i class="bi bi-arrow-repeat me-1"></i>Refresh the page to see the latest turnout. Candidate-wise counts are shown only to the administrator.</p><% } %>
+</div>
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-person-badge"></i> Candidates (<%= candidates.length %>)</h5>
+      <% if (!candidates.length) { %><p class="text-muted mb-0">No candidates added yet.</p><% } %>
+      <% candidates.forEach(function (c) { %>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+          <% if (c.symbol) { %><img class="symbol symbol-sm" src="<%= base %>/uploads/symbols/<%= c.symbol %>" alt=""><% } else { %><span class="symbol symbol-sm symbol-ph"><i class="bi bi-image"></i></span><% } %>
+          <div><b><%= c.name %></b><div class="text-muted small"><%= c.party %></div></div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-people"></i> My voters in this election (<%= myVoted %> of <%= mine.length %> voted)</h5>
+      <% if (!mine.length) { %><p class="text-muted mb-0">None of the voters you added are on this election's list.</p><% } else { %>
+      <div class="table-responsive" style="max-height:380px;overflow:auto">
+        <table class="table table-modern table-sm">
+          <thead><tr><th>Voter</th><th>ID</th><th>Mobile</th><th>Voted</th></tr></thead>
+          <tbody>
+          <% mine.forEach(function (m) { %>
+            <tr><td><a class="text-decoration-none" href="<%= base %>/voters/<%= m.id %>"><%= m.name %></a></td><td><code><%= m.voter_code %></code></td><td><%= m.mobile %></td>
+              <td><%- m.voted ? '<span class="chip chip-active">VOTED</span>' : '<span class="chip chip-pending">NOT YET</span>' %></td></tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/blo-bottom') %>

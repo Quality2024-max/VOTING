@@ -1,0 +1,5 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<%= base %>/js/common.js"></script>
+<% (locals.scripts || []).forEach(function (s) { %><script src="<%= /^https?:/.test(s) ? s : base + '/js/' + s %>"></script>
+<% }) %></body>
+</html>

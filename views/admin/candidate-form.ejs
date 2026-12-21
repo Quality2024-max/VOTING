@@ -1,0 +1,25 @@
+<%- include('../partials/admin-top', { title: c ? 'Edit Candidate' : 'Add Candidate', active: 'candidates' }) %>
+<div class="row"><div class="col-lg-8"><div class="card-soft">
+  <form method="post" enctype="multipart/form-data" action="<%= base %>/candidates<%= c ? '/' + c.id : '' %>">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label">Election *</label>
+        <select class="form-select" name="election_id" required>
+          <option value="">Select election</option>
+          <% elections.forEach(function (x) { %><option value="<%= x.id %>" <%= eid === x.id ? 'selected' : '' %>><%= x.title %></option><% }) %>
+        </select></div>
+      <div class="col-md-6"><label class="form-label">Candidate name *</label><input class="form-control" name="name" value="<%= c ? c.name : '' %>" required></div>
+      <div class="col-md-6"><label class="form-label">Party / Group *</label><input class="form-control" name="party" value="<%= c ? c.party : '' %>" required></div>
+      <div class="col-12"><label class="form-label">Short bio</label><textarea class="form-control" name="bio" rows="2" maxlength="500"><%= c ? c.bio : '' %></textarea></div>
+      <div class="col-12"><label class="form-label">Election symbol <%= c ? '(leave empty to keep current)' : '*' %></label>
+        <div class="d-flex align-items-center gap-3">
+          <img id="symPrev" class="symbol <%= c && c.symbol ? '' : 'd-none' %>" src="<%= c && c.symbol ? base + '/uploads/symbols/' + c.symbol : '' %>" alt="">
+          <input type="file" class="form-control" name="symbol" accept="image/png,image/jpeg,image/webp" data-preview="#symPrev" <%= c ? '' : 'required' %>>
+        </div>
+        <div class="form-text">PNG / JPG / WEBP, max 2 MB. Square images look best.</div></div>
+    </div>
+    <hr class="my-4">
+    <button class="btn btn-primary"><%= c ? 'Save changes' : 'Add candidate' %></button>
+    <a class="btn btn-light" href="<%= base %>/candidates">Cancel</a>
+  </form>
+</div></div></div>
+<%- include('../partials/admin-bottom') %>

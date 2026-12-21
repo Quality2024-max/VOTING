@@ -1,0 +1,70 @@
+<%- include('../partials/admin-top', { title: 'Manage Election', active: 'elections' }) %>
+<div class="card-soft mb-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1"><h3 class="mb-0"><%= e.title %></h3><span class="chip chip-<%= status %>"><%= status.toUpperCase() %></span></div>
+      <p class="text-muted mb-1"><%= e.description || 'No description' %></p>
+      <div class="small"><i class="bi bi-clock me-1"></i><%= fmt(e.start_time) %> → <%= fmt(e.end_time) %></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="<%= base %>/elections/<%= e.id %>/results"><i class="bi bi-bar-chart-line me-1"></i>Counting &amp; results</a>
+      <a class="btn btn-outline-secondary" href="<%= base %>/elections/<%= e.id %>/edit">Edit schedule</a>
+      <form method="post" action="<%= base %>/elections/<%= e.id %>/delete" data-confirm="Delete this election and its candidates?"><button class="btn btn-outline-danger">Delete</button></form>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-soft">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="card-title mb-0"><i class="bi bi-person-badge"></i> Candidates (<%= candidates.length %>)</h5>
+        <a class="btn btn-primary btn-sm" href="<%= base %>/candidates/new?election=<%= e.id %>"><i class="bi bi-plus-lg"></i> Add</a>
+      </div>
+      <% if (!candidates.length) { %><p class="text-muted mb-0">No candidates yet.</p><% } %>
+      <% candidates.forEach(function (c) { %>
+        <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+          <% if (c.symbol) { %><img class="symbol symbol-sm" src="<%= base %>/uploads/symbols/<%= c.symbol %>" alt=""><% } else { %><span class="symbol symbol-sm symbol-ph"><i class="bi bi-image"></i></span><% } %>
+          <div class="flex-grow-1"><b><%= c.name %></b><div class="text-muted small"><%= c.party %></div></div>
+          <a class="btn btn-sm btn-outline-secondary" href="<%= base %>/candidates/<%= c.id %>/edit"><i class="bi bi-pencil"></i></a>
+          <form method="post" action="<%= base %>/candidates/<%= c.id %>/delete" data-confirm="Delete this candidate?"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-people"></i> Election members — eligible voters (<%= members.length %>)</h5>
+      <% if (available.length) { %>
+      <form method="post" action="<%= base %>/elections/<%= e.id %>/voters/add" class="mb-3">
+        <div class="voter-pick mb-2">
+          <label class="fw-bold border-bottom rounded-0"><input class="form-check-input" type="checkbox" data-check-all=".pick"> Select all (<%= available.length %> available)</label>
+          <% available.forEach(function (v) { %>
+            <label><input class="form-check-input pick" type="checkbox" name="voter_ids" value="<%= v.id %>"> <%= v.name %> <code class="ms-auto"><%= v.voter_code %></code></label>
+          <% }) %>
+        </div>
+        <button class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Add selected</button>
+      </form>
+      <% } else { %><p class="text-muted small">All active voters are already added.</p><% } %>
+      <form method="post" action="<%= base %>/elections/<%= e.id %>/voters/add-all" class="mb-3">
+        <button class="btn btn-outline-primary btn-sm">Add all active voters</button>
+      </form>
+
+      <div class="table-responsive" style="max-height:340px;overflow:auto">
+        <table class="table table-modern table-sm">
+          <thead><tr><th>Voter</th><th>ID</th><th>Voted</th><th></th></tr></thead>
+          <tbody>
+          <% if (!members.length) { %><tr><td colspan="4" class="text-center text-muted py-3">No members yet.</td></tr><% } %>
+          <% members.forEach(function (m) { %>
+            <tr><td><%= m.name %></td><td><code><%= m.voter_code %></code></td>
+              <td><%= m.voted ? '✅' : '—' %></td>
+              <td class="text-end"><% if (!m.voted) { %><form method="post" action="<%= base %>/elections/<%= e.id %>/voters/<%= m.id %>/remove"><button class="btn btn-sm btn-link text-danger p-0"><i class="bi bi-x-circle"></i></button></form><% } %></td></tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/admin-bottom') %>

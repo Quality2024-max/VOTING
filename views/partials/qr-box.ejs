@@ -1,0 +1,14 @@
+<div id="qrBox" class="d-none text-center border rounded-4 p-4 mt-4">
+  <h5 class="mb-1"><i class="bi bi-qr-code-scan me-2"></i>Scan with the voter's phone</h5>
+  <p class="text-muted small mb-3">Voter opens the phone camera, scans this QR, then touches the phone's fingerprint sensor. Valid for 20 minutes.</p>
+  <img id="qrImg" alt="QR code" style="width:260px;height:260px;max-width:100%">
+  <div id="qrWarn" class="alert alert-warning text-start small d-none mt-3">
+    <i class="bi bi-exclamation-triangle me-1"></i><b>This link will not open on a phone.</b> It starts with <code>http://</code> or <code>localhost</code>.
+    Open this BLO/admin page through your <b>https</b> address (Render link or a Cloudflare/ngrok tunnel) and generate the QR again.
+  </div>
+  <div class="input-group mt-3">
+    <input id="qrLink" class="form-control form-control-sm" readonly>
+    <button id="qrCopy" type="button" class="btn btn-outline-secondary btn-sm">Copy link</button>
+  </div>
+  <div id="qrWait" class="text-muted small mt-3"><span class="spinner-border spinner-border-sm me-2"></span>Waiting for the voter to register their fingerprint…</div>
+</div>

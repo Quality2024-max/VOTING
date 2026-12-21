@@ -1,0 +1,32 @@
+<%- include('../partials/head', { title: 'Admin Login', bodyClass: 'auth-body' }) %>
+<div class="auth-wrap">
+  <section class="auth-hero">
+    <div class="auth-hero-inner">
+      <span class="brand-icon lg"><i class="bi bi-shield-check"></i></span>
+      <h1>SecureVote</h1>
+      <p class="lead">Admin console to manage voters, elections, candidates and results — all in one secure place.</p>
+      <ul class="hero-points">
+        <li><i class="bi bi-fingerprint"></i> Biometric voter enrollment</li>
+        <li><i class="bi bi-calendar2-check"></i> Election scheduling &amp; voter lists</li>
+        <li><i class="bi bi-bar-chart-line"></i> Live counting &amp; result declaration</li>
+      </ul>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="text-muted mb-4">Sign in to the admin portal</p>
+      <%- include('../partials/flash') %>
+      <form method="post" action="<%= base %>/login">
+        <div class="mb-3"><label class="form-label">Email</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" name="email" class="form-control" required autofocus></div></div>
+        <div class="mb-4"><label class="form-label">Password</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" name="password" class="form-control" required></div></div>
+        <button class="btn btn-primary btn-lg w-100">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>
+<%- include('../partials/foot') %>

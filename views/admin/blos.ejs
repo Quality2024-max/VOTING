@@ -1,0 +1,38 @@
+<%- include('../partials/admin-top', { title: 'BLO Officers', active: 'blos' }) %>
+<div class="page-head">
+  <p class="text-muted mb-0">Block Level Officers can add &amp; edit voters (with photo) and watch live elections.</p>
+  <a class="btn btn-primary" href="<%= base %>/blos/new"><i class="bi bi-person-plus me-2"></i>Create BLO</a>
+</div>
+<div class="card-soft p-0">
+  <div class="table-responsive">
+    <table class="table table-modern">
+      <thead><tr><th>Officer</th><th>BLO ID</th><th>Area / Block</th><th>Contact</th><th>Voters added</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      <% if (!items.length) { %><tr><td colspan="7" class="text-center text-muted py-5">No BLO created yet.</td></tr><% } %>
+      <% items.forEach(function (b) { %>
+        <tr>
+          <td><div class="d-flex align-items-center gap-2"><span class="avatar"><%= b.name.charAt(0).toUpperCase() %></span><b><%= b.name %></b></div></td>
+          <td><code><%= b.blo_code %></code></td>
+          <td><%= b.area || '—' %></td>
+          <td class="small"><%= b.mobile %><br><span class="text-muted"><%= b.email %></span></td>
+          <td><%= b.voters %></td>
+          <td><span class="chip chip-<%= b.status === 'active' ? 'active' : 'blocked' %>"><%= b.status.toUpperCase() %></span></td>
+          <td class="text-end">
+            <div class="d-inline-flex gap-1">
+              <a class="btn btn-sm btn-outline-secondary" href="<%= base %>/blos/<%= b.id %>/edit" title="Edit"><i class="bi bi-pencil"></i></a>
+              <form method="post" action="<%= base %>/blos/<%= b.id %>/status" <%- b.status === 'active' ? 'data-confirm="Disable this BLO? They will not be able to log in."' : '' %>>
+                <input type="hidden" name="status" value="<%= b.status === 'active' ? 'disabled' : 'active' %>">
+                <button class="btn btn-sm <%= b.status === 'active' ? 'btn-outline-warning' : 'btn-outline-success' %>" title="<%= b.status === 'active' ? 'Disable' : 'Enable' %>"><i class="bi <%= b.status === 'active' ? 'bi-slash-circle' : 'bi-check-circle' %>"></i></button>
+              </form>
+              <form method="post" action="<%= base %>/blos/<%= b.id %>/delete" data-confirm="Delete this BLO? The voters they added will stay in the system.">
+                <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/admin-bottom') %>

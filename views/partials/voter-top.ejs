@@ -1,0 +1,16 @@
+<%- include('head', { title: title }) %>
+<nav class="v-nav">
+  <div class="container d-flex align-items-center py-2 gap-3">
+    <a class="brand" href="<%= base %>/dashboard">
+      <span class="brand-icon"><i class="bi bi-shield-check"></i></span>
+      <span>SecureVote<small>Voter Portal</small></span>
+    </a>
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <span class="user-chip d-none d-sm-flex"><span class="avatar"><%= voter.name.charAt(0).toUpperCase() %></span>
+        <span><%= voter.name %><br><small class="text-muted"><%= voter.voter_code %></small></span></span>
+      <form method="post" action="<%= base %>/logout"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-right"></i> Logout</button></form>
+    </div>
+  </div>
+</nav>
+<main class="container py-4">
+<%- include('flash') %>

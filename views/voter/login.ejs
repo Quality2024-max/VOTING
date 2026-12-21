@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title: 'Voter Login', bodyClass: 'auth-body' }) %>
+<div class="auth-wrap">
+  <section class="auth-hero voter">
+    <div class="auth-hero-inner">
+      <span class="brand-icon lg"><i class="bi bi-shield-check"></i></span>
+      <h1>Your vote. Your voice.</h1>
+      <p class="lead">Cast your vote securely from your phone — verified with your own fingerprint.</p>
+      <ul class="hero-points">
+        <li><i class="bi bi-fingerprint"></i> Fingerprint verification</li>
+        <li><i class="bi bi-incognito"></i> Your choice stays secret</li>
+        <li><i class="bi bi-check2-circle"></i> One voter, one vote</li>
+      </ul>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card text-center">
+      <h2>Voter login</h2>
+      <p class="text-muted mb-4">Enter your Voter ID, then touch the fingerprint sensor</p>
+      <%- include('../partials/flash') %>
+      <div id="msg" class="alert d-none text-start"></div>
+      <form id="loginForm">
+        <input id="voterCode" class="form-control form-control-lg voter-id-input mb-4" placeholder="VTR123456" autocomplete="off" autofocus>
+        <button id="fpBtn" class="fp-btn mb-3" type="submit" aria-label="Verify with fingerprint"><i class="bi bi-fingerprint"></i></button>
+        <div class="fw-semibold">Tap to verify with fingerprint</div>
+        <div class="text-muted small mt-1">Use the same phone your fingerprint was registered on</div>
+      </form>
+    </div>
+  </section>
+</div>
+<%- include('../partials/foot', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'voter-login.js'] }) %>

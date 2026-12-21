@@ -1,0 +1,55 @@
+<%- include('../partials/admin-top', { title: b ? 'Edit BLO' : 'Create BLO', active: 'blos' }) %>
+<% const val = function (k) { return form && form[k] !== undefined ? form[k] : (b ? b[k] : ''); }; %>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-person-badge"></i> Officer details</h5>
+      <form method="post" action="<%= base %>/blos<%= b ? '/' + b.id : '' %>">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control" name="name" value="<%= val('name') %>" required></div>
+          <div class="col-md-6"><label class="form-label">Mobile number *</label><input class="form-control" name="mobile" inputmode="numeric" maxlength="10" value="<%= val('mobile') %>" required></div>
+          <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" name="email" value="<%= val('email') %>" required></div>
+          <div class="col-md-6"><label class="form-label">Area / Block / Booth</label><input class="form-control" name="area" maxlength="150" value="<%= val('area') %>" placeholder="e.g. Kanpur Nagar – Block 12"></div>
+          <% if (!b) { %>
+          <div class="col-12">
+            <label class="form-label">Login password *</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="bloPass" name="password" minlength="8" autocomplete="new-password" required>
+              <button type="button" class="btn btn-outline-secondary" id="genPass"><i class="bi bi-magic me-1"></i>Generate</button>
+            </div>
+            <div class="form-text">At least 8 characters. A unique <b>BLO ID</b> is generated automatically; the officer logs in with BLO ID (or email) + this password.</div>
+          </div>
+          <% } %>
+        </div>
+        <hr class="my-4">
+        <button class="btn btn-primary"><%= b ? 'Save changes' : 'Create BLO' %></button>
+        <a class="btn btn-light" href="<%= base %>/blos">Cancel</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <% if (b) { %>
+    <div class="card-soft mb-3">
+      <h5 class="card-title"><i class="bi bi-person-vcard"></i> BLO ID</h5>
+      <div class="code-box"><%= b.blo_code %></div>
+    </div>
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-key"></i> Reset password</h5>
+      <form method="post" action="<%= base %>/blos/<%= b.id %>/password">
+        <input type="text" class="form-control mb-2" name="password" minlength="8" placeholder="New password (min 8)" autocomplete="new-password" required>
+        <button class="btn btn-outline-primary w-100">Change password</button>
+      </form>
+    </div>
+    <% } else { %>
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-info-circle"></i> What a BLO can do</h5>
+      <ul class="ps-3 mb-0 text-muted">
+        <li class="mb-2">Add voters with <b>photo</b> and register their fingerprint.</li>
+        <li class="mb-2">Edit details of the voters they added.</li>
+        <li>See live elections and turnout (not the candidate-wise count).</li>
+      </ul>
+    </div>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/admin-bottom', { scripts: ['blo-admin.js'] }) %>

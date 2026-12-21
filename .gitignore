@@ -1,0 +1,6 @@
+node_modules
+.env
+public/uploads/symbols/*
+!public/uploads/symbols/.gitkeep
+storage/voter-photos/*
+!storage/voter-photos/.gitkeep

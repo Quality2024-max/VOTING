@@ -1,0 +1,29 @@
+<%- include('../partials/blo-top', { title: 'Edit Voter', active: 'voters' }) %>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-pencil-square"></i> Edit details — <code><%= v.voter_code %></code></h5>
+      <div id="formMsg" class="alert d-none"></div>
+      <form id="editForm" novalidate data-action="<%= base %>/voters/<%= v.id %>/edit">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full name *</label><input class="form-control" name="name" value="<%= v.name %>" required></div>
+          <div class="col-md-6"><label class="form-label">Mobile number *</label><input class="form-control" name="mobile" inputmode="numeric" maxlength="10" value="<%= v.mobile %>" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" name="email" value="<%= v.email || '' %>"></div>
+          <div class="col-md-6"><label class="form-label">Date of birth</label><input type="date" class="form-control" name="dob" value="<%= v.dob || '' %>"></div>
+          <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="2" maxlength="255"><%= v.address || '' %></textarea></div>
+          <div class="col-12"><%- include('../partials/photo-field', { current: v.photo ? base + '/voters/' + v.id + '/photo?v=' + v.photo : null }) %></div>
+        </div>
+        <hr class="my-4">
+        <button id="saveBtn" class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>Save changes</button>
+        <a class="btn btn-light" href="<%= base %>/voters/<%= v.id %>">Cancel</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-soft">
+      <h5 class="card-title"><i class="bi bi-info-circle"></i> Note</h5>
+      <p class="text-muted mb-0">Voter ID and fingerprints stay the same. Blocking / deleting a voter can be done only by the administrator.</p>
+    </div>
+  </div>
+</div>
+<%- include('../partials/blo-bottom', { scripts: ['voter-photo.js', 'voter-edit.js'] }) %>

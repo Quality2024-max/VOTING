@@ -1,0 +1,46 @@
+<%- include('../partials/voter-top', { title: election.title, active: 'dashboard' }) %>
+<div id="ballot" data-election="<%= election.id %>">
+  <div class="card-soft ballot-head">
+    <span class="chip chip-live mb-2">VOTING OPEN</span>
+    <h3><%= election.title %></h3>
+    <p class="text-muted mb-2"><%= election.description || '' %></p>
+    <div class="alert alert-info mb-0"><i class="bi bi-info-circle me-1"></i>Select <b>one</b> candidate and confirm with your fingerprint. A vote cannot be changed after it is cast. Voting closes <%= fmt(election.end_time) %>.</div>
+  </div>
+
+  <div class="row g-3">
+    <% candidates.forEach(function (c) { %>
+      <div class="col-12 col-md-6 col-xl-4">
+        <label class="cand" data-id="<%= c.id %>" data-name="<%= c.name %>" data-party="<%= c.party %>" data-symbol="<%= base %>/uploads/symbols/<%= c.symbol %>">
+          <input type="radio" name="candidate" value="<%= c.id %>" class="visually-hidden">
+          <% if (c.symbol) { %><img class="symbol" src="<%= base %>/uploads/symbols/<%= c.symbol %>" alt="symbol"><% } else { %><span class="symbol symbol-ph"><i class="bi bi-image"></i></span><% } %>
+          <div><div class="cand-name"><%= c.name %></div><div class="cand-party"><%= c.party %></div>
+            <% if (c.bio) { %><div class="small text-muted mt-1"><%= c.bio %></div><% } %></div>
+          <span class="tick"><i class="bi bi-check-circle-fill"></i></span>
+        </label>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="ballot-bar">
+    <div id="selText" class="text-muted">No candidate selected</div>
+    <button id="castBtn" class="btn btn-primary btn-lg" disabled><i class="bi bi-check2-square me-2"></i>Cast my vote</button>
+  </div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:22px">
+    <div class="modal-body text-center p-4">
+      <h4 class="mb-3">Confirm your vote</h4>
+      <img id="mSymbol" class="symbol mb-2" style="width:96px;height:96px" alt="">
+      <div class="fs-5 fw-bold" id="mName"></div>
+      <div class="text-muted mb-3" id="mParty"></div>
+      <div id="voteMsg" class="alert d-none text-start"></div>
+      <div class="text-muted small mb-3">Tap the button, then touch your fingerprint sensor to submit your vote.</div>
+      <div class="d-grid gap-2">
+        <button id="confirmBtn" class="btn btn-primary btn-lg"><i class="bi bi-fingerprint me-2"></i>Confirm with fingerprint</button>
+        <button class="btn btn-light" data-bs-dismiss="modal">Change selection</button>
+      </div>
+    </div>
+  </div></div>
+</div>
+<%- include('../partials/voter-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'vote.js'] }) %>
