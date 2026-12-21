@@ -8,14 +8,9 @@ const AppError = require('../../utils/AppError');
 const { electionStatus } = require('../../utils/format');
 const { build } = require('../../utils/results');
 
-async function ensureVotable(voter, eid) {
-  const e = await Election.find(eid);
-  if (!e) throw new AppError('Election not found', 404);
-  if (!(await Election.eligible(e.id, voter.id))) throw new AppError('You are not on the voter list for this election', 403);
-  if (electionStatus(e) !== 'live') throw new AppError('Voting is not open for this election', 403);
-  if (await Election.hasVoted(e.id, voter.id)) throw new AppError('You have already voted in this election', 409);
-  return e;
-}
+const { ensureVotable, castBallot } = require('../../utils/votable');
+const PR = require('../../utils/phoneRequests');
+const phoneQr = require('./phoneAuthController');
 
 exports.dashboard = async (req, res) => {
   const items = (await Election.forVoter(req.voter.id)).map((e) => ({ ...e, status: electionStatus(e), voted: !!e.voted }));
@@ -57,12 +52,7 @@ exports.castVote = async (req, res) => {
 
   await wa.verifyForVoter(req.body.assertion, data.ch, req.voter.id, req);
   wa.clearChallenge(res, 'wa_vote');
-  try {
-    await Ballot.cast(e.id, req.voter.id, cand.id);
-  } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') throw new AppError('You have already voted in this election', 409);
-    throw err;
-  }
+  await castBallot(e.id, req.voter.id, cand.id);
   res.json({ ok: true, redirect: `${res.locals.base}/elections/${e.id}/voted` });
 };
 
@@ -81,4 +71,23 @@ exports.results = async (req, res) => {
   }
   const [rows, eligible] = await Promise.all([Ballot.tally(e.id), Election.eligibleCount(e.id)]);
   res.render('voter/results', { e, r: build(rows, eligible) });
+};
+
+// ---- Computer par vote: phone ke fingerprint se confirm (QR) ----
+exports.voteQrStart = async (req, res) => {
+  const e = await ensureVotable(req.voter, req.params.id);
+  const cand = await Candidate.find(Number(req.body.candidateId));
+  if (!cand || cand.election_id !== e.id) throw new AppError('Invalid candidate', 400);
+  const r = PR.create({ type: 'vote', voterId: req.voter.id, eid: e.id, candidateId: cand.id });
+  res.json(await phoneQr.qrResponse(req, res, r));
+};
+
+exports.voteQrPoll = async (req, res) => {
+  const r = PR.get(req.body.id);
+  if (!r || r.type !== 'vote' || r.voterId !== req.voter.id || String(r.eid) !== String(req.params.id) || !PR.secretOk(r, req.body.secret)) {
+    throw new AppError('This QR has expired. Please try again.', 410);
+  }
+  if (r.status !== 'approved') return res.json({ ok: true, status: 'pending' });
+  PR.remove(r.id);
+  res.json({ ok: true, status: 'approved', redirect: `${res.locals.base}/elections/${r.eid}/voted` });
 };

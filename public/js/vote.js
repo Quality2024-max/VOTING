@@ -43,4 +43,29 @@
       confirmBtn.disabled = false;
     }
   });
+
+  // ---- Computer par: phone ke fingerprint se vote confirm (QR) ----
+  const qrBtn = document.getElementById('confirmQrBtn');
+  const qrBox = document.getElementById('voteQrBox');
+  let qrRun = null;
+  qrBtn.addEventListener('click', async function () {
+    if (!selected) return;
+    msg.classList.add('d-none');
+    if (qrRun) qrRun.stop();
+    qrBtn.disabled = true;
+    try {
+      qrRun = await runPhoneQr({
+        startUrl: base + '/elections/' + eid + '/vote/qr/start', body: { candidateId: selected.id },
+        pollUrl: base + '/elections/' + eid + '/vote/qr/poll', box: qrBox,
+        onDone: function (r) { window.location.href = r.redirect; },
+        onFail: function () { qrBtn.disabled = false; },
+      });
+      qrBtn.disabled = false;
+      qrBtn.innerHTML = '<i class="bi bi-arrow-repeat me-2"></i>New QR';
+    } catch (err) {
+      showAlert(msg, 'danger', err.message);
+      qrBtn.disabled = false;
+    }
+  });
+  modalEl.addEventListener('hidden.bs.modal', function () { if (qrRun) qrRun.stop(); qrBox.classList.add('d-none'); qrBox.innerHTML = ''; });
 })();

@@ -1,0 +1,46 @@
+<%- include('../partials/head', { title: 'Approve with fingerprint', bodyClass: 'auth-body' }) %>
+<div class="auth-wrap">
+  <section class="auth-hero voter">
+    <div class="auth-hero-inner">
+      <span class="brand-icon lg"><i class="bi bi-shield-check"></i></span>
+      <h1><%= r && r.type === 'vote' ? 'Confirm your vote' : 'Approve login' %></h1>
+      <p class="lead">Use this phone's fingerprint to approve the request on your computer.</p>
+    </div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card text-center" id="approveRoot" data-id="<%= id %>">
+      <% if (!r) { %>
+        <div class="success-ring" style="background:#fee2e2;color:#dc2626"><i class="bi bi-x-lg"></i></div>
+        <h2>Request not valid</h2>
+        <p class="text-muted"><%= reason %></p>
+      <% } else { %>
+        <div id="formBox">
+          <h2 class="mb-1">Hello, <%= voter.name %></h2>
+          <p class="text-muted mb-3">Voter ID <b><code><%= voter.voter_code %></code></b></p>
+          <% if (r.type === 'vote' && election && cand) { %>
+            <div class="border rounded-4 p-3 mb-3 text-start">
+              <div class="text-muted small"><%= election.title %></div>
+              <div class="d-flex align-items-center gap-3 mt-2">
+                <% if (cand.symbol) { %><img class="symbol" src="<%= base %>/uploads/symbols/<%= cand.symbol %>" alt="" style="width:56px;height:56px"><% } %>
+                <div><div class="text-muted small">You are voting for</div><div class="fw-bold fs-5"><%= cand.name %></div><div class="text-muted"><%= cand.party %></div></div>
+              </div>
+            </div>
+            <div class="alert alert-warning small text-start">A vote cannot be changed after it is cast.</div>
+          <% } else { %>
+            <div class="alert alert-info small text-start">Someone is logging in with your Voter ID on a computer. Approve only if it is you.</div>
+          <% } %>
+          <div id="msg" class="alert d-none text-start"></div>
+          <label class="form-label fw-semibold">Code shown on your computer</label>
+          <input id="approveCode" class="form-control form-control-lg text-center mb-3" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="off" style="letter-spacing:.5em;font-weight:700">
+          <button id="approveBtn" class="btn btn-primary btn-lg w-100" type="button"><i class="bi bi-fingerprint me-2"></i>Approve with fingerprint</button>
+        </div>
+        <div id="okBox" class="d-none">
+          <div class="success-ring"><i class="bi bi-check-lg"></i></div>
+          <h3>Done</h3>
+          <p class="text-muted mb-0"><%= r.type === 'vote' ? 'Your vote has been cast.' : 'You are logged in.' %> You can go back to your computer.</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</div>
+<%- include('../partials/foot', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'phone-approve.js'] }) %>

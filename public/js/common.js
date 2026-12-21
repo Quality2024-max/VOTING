@@ -52,8 +52,12 @@ document.addEventListener('DOMContentLoaded', function () {
       if (ok) return;
       const d = document.createElement('div');
       d.className = 'alert alert-info';
-      d.innerHTML = '<i class="bi bi-info-circle me-1"></i><b>This computer has no built-in fingerprint login (Windows Hello).</b> ' +
-        'Use the <b>"Save &amp; show QR for voter\'s phone"</b> button — the voter scans the QR with their phone and touches its fingerprint sensor. No Bluetooth needed.';
+      let how;
+      if (document.getElementById('enrollRoot') || document.getElementById('approveRoot')) return; // phone ke pages par hint nahi
+      if (document.getElementById('qrLoginBtn')) how = 'Use the <b>"Log in with your phone (QR)"</b> button below — scan the QR with your phone and touch its fingerprint sensor.';
+      else if (document.getElementById('confirmQrBtn')) how = 'On the confirm screen choose <b>"Confirm using phone (QR)"</b> and approve with your phone\'s fingerprint.';
+      else how = 'Use the <b>"Save &amp; show QR for voter\'s phone"</b> button — the voter scans the QR with their phone and touches its fingerprint sensor. No Bluetooth needed.';
+      d.innerHTML = '<i class="bi bi-info-circle me-1"></i><b>This computer has no built-in fingerprint login (Windows Hello).</b> ' + how;
       const host = document.querySelector('.auth-card, .content, main');
       if (host) host.insertBefore(d, host.firstChild);
     }).catch(function () {});

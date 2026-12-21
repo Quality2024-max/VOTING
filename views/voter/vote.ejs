@@ -38,9 +38,11 @@
       <div class="text-muted small mb-3">Tap the button, then touch your fingerprint sensor to submit your vote.</div>
       <div class="d-grid gap-2">
         <button id="confirmBtn" class="btn btn-primary btn-lg"><i class="bi bi-fingerprint me-2"></i>Confirm with fingerprint</button>
+        <button id="confirmQrBtn" class="btn btn-outline-primary"><i class="bi bi-qr-code-scan me-2"></i>On a computer? Confirm using phone (QR)</button>
+        <div id="voteQrBox" class="d-none text-start"></div>
         <button class="btn btn-light" data-bs-dismiss="modal">Change selection</button>
       </div>
     </div>
   </div></div>
 </div>
-<%- include('../partials/voter-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'vote.js'] }) %>
+<%- include('../partials/voter-bottom', { scripts: ['https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@9.0.1/dist/bundle/index.umd.min.js', 'phone-qr.js', 'vote.js'] }) %>
